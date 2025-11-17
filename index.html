@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 3px solid #f8f9fa;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active,
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .project-category {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-link {
+            background: #f8f9fa;
+            color: #667eea;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .project-link:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Form Section */
+        .form-section {
+            background: #f8f9fa;
+            padding: 3rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .form-section h3 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .form {
+            display: grid;
+            gap: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form input,
+        .form textarea,
+        .form select {
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form input:focus,
+        .form textarea:focus,
+        .form select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1.2rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Students Grid */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .student-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .student-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .student-branch {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .student-bio {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 0.4rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 1.5rem;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 200px;
+            }
+            
+            .main {
+                padding: 1rem;
+            }
+            
+            .projects-grid,
+            .students-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-section {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Message Styles */
+        .message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.success {
+            background: #28a745;
+        }
+
+        .message.error {
+            background: #dc3545;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">Student Portfolio Hub</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="students">Students</button>
+                <button class="nav-btn" data-section="projects">Projects</button>
+                <button class="nav-btn" data-section="achievements">Achievements</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Students Section -->
+            <section id="students" class="section active">
+                <h2>Student Profiles</h2>
+                <div class="students-grid">
+                    <!-- Student cards will be dynamically added here -->
+                </div>
+                
+                <div class="form-section">
+                    <h3>Add New Student</h3>
+                    <form class="form" id="addStudentForm">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="branch" placeholder="Branch" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="bio" placeholder="Bio" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="skills" placeholder="Skills (comma separated)" required>
+                        </div>
+                        <button type="submit">Add Student</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="section">
+                <h2>Projects Gallery</h2>
+                <div class="projects-grid">
+                    <!-- Project cards will be dynamically added here -->
+                </div>
+                
+                <div class="form-section">
+                    <h3>Add New Project</h3>
+                    <form class="form" id="addProjectForm">
+                        <div class="form-group">
+                            <input type="text" name="title" placeholder="Project Title" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="description" placeholder="Description" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="techStack" placeholder="Tech Stack (comma separated)" required>
+                        </div>
+                        <div class="form-group">
+                            <select name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Mobile App">Mobile App</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Machine Learning">Machine Learning</option>
+                                <option value="IoT">IoT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="url" name="repoLink" placeholder="Repository Link">
+                        </div>
+                        <div class="form-group">
+                            <input type="url" name="demoLink" placeholder="Demo Link">
+                        </div>
+                        <button type="submit">Add Project</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Achievements Section -->
+            <section id="achievements" class="section">
+                <h2>Achievements Gallery</h2>
+                <div class="projects-grid" id="achievementsGrid">
+                    <!-- Achievement cards will be dynamically added here -->
+                </div>
+                
+                <div class="form-section">
+                    <h3>Add New Achievement</h3>
+                    <form class="form" id="addAchievementForm">
+                        <div class="form-group">
+                            <input type="text" name="title" placeholder="Achievement Title" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="description" placeholder="Description" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <select name="type" required>
+                                <option value="">Select Type</option>
+                                <option value="Certificate">Certificate</option>
+                                <option value="Award">Award</option>
+                                <option value="Competition">Competition</option>
+                                <option value="Publication">Publication</option>
+                            </select>
+                        </div>
+                        <button type="submit">Add Achievement</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Sample data storage (in a real app, this would be a backend)
+        let students = JSON.parse(localStorage.getItem('students')) || [
+            {
+                id: 1,
+                name: "John Doe",
+                branch: "Computer Science",
+                bio: "Passionate full-stack developer with expertise in modern web technologies.",
+                skills: ["JavaScript", "React", "Node.js", "MongoDB"],
+                email: "john@example.com"
+            }
+        ];
+
+        let projects = JSON.parse(localStorage.getItem('projects')) || [
+            {
+                id: 1,
+                title: "E-Commerce Website",
+                description: "A full-stack e-commerce platform with user authentication, payment processing, and admin dashboard.",
+                techStack: ["React", "Node.js", "MongoDB"],
+                category: "Web Development",
+                repoLink: "https://github.com/john/ecommerce",
+                demoLink: "https://ecommerce-demo.com"
+            },
+            {
+                id: 2,
+                title: "Task Management App",
+                description: "A collaborative task management application with real-time updates and team features.",
+                techStack: ["Vue.js", "Express", "PostgreSQL"],
+                category: "Web Development",
+                repoLink: "https://github.com/john/taskapp",
+                demoLink: "https://taskapp-demo.com"
+            }
+        ];
+
+        let achievements = JSON.parse(localStorage.getItem('achievements')) || [
+            {
+                id: 1,
+                title: "Hackathon Winner 2024",
+                description: "Won first place in the annual coding competition with innovative AI solution.",
+                date: "2024-01-15",
+                type: "Competition"
+            }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Load initial data
+            renderStudents();
+            renderProjects();
+            renderAchievements();
+
+            // Setup navigation
+            setupNavigation();
+
+            // Setup form handlers
+            setupFormHandlers();
+        }
+
+        function setupNavigation() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.section');
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetSection = this.getAttribute('data-section');
+                    
+                    // Update active button
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target section
+                    sections.forEach(section => section.classList.remove('active'));
+                    document.getElementById(targetSection).classList.add('active');
+                });
+            });
+        }
+
+        function setupFormHandlers() {
+            // Student form
+            document.getElementById('addStudentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addStudent(this);
+            });
+
+            // Project form
+            document.getElementById('addProjectForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addProject(this);
+            });
+
+            // Achievement form
+            document.getElementById('addAchievementForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addAchievement(this);
+            });
+        }
+
+        // Student functions
+        function renderStudents() {
+            const grid = document.querySelector('.students-grid');
+            grid.innerHTML = students.map(student => `
+                <div class="student-card">
+                    <div class="profile-pic">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="student-name">${student.name}</div>
+                    <div class="student-branch">${student.branch}</div>
+                    <div class="student-bio">${student.bio}</div>
+                    <div class="skills">
+                        ${student.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addStudent(form) {
+            const formData = new FormData(form);
+            const newStudent = {
+                id: students.length + 1,
+                name: formData.get('name'),
+                branch: formData.get('branch'),
+                email: formData.get('email'),
+                bio: formData.get('bio'),
+                skills: formData.get('skills').split(',').map(skill => skill.trim())
+            };
+
+            students.push(newStudent);
+            localStorage.setItem('students', JSON.stringify(students));
+            renderStudents();
+            form.reset();
+            showMessage('Student added successfully!', 'success');
+        }
+
+        // Project functions
+        function renderProjects() {
+            const grid = document.querySelector('.projects-grid');
+            grid.innerHTML = projects.map(project => `
+                <div class="project-card">
+                    <div class="project-title">${project.title}</div>
+                    <div class="project-description">${project.description}</div>
+                    <div class="project-category">Category: ${project.category}</div>
+                    <div class="project-tech">
+                        ${project.techStack.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                    </div>
+                    <div class="project-links">
+                        ${project.repoLink ? `<a href="${project.repoLink}" target="_blank" class="project-link">
+                            <i class="fab fa-github"></i> View Code
+                        </a>` : ''}
+                        ${project.demoLink ? `<a href="${project.demoLink}" target="_blank" class="project-link">
+                            <i class="fas fa-external-link-alt"></i> Live Demo
+                        </a>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addProject(form) {
+            const formData = new FormData(form);
+            const newProject = {
+                id: projects.length + 1,
+                title: formData.get('title'),
+                description: formData.get('description'),
+                techStack: formData.get('techStack').split(',').map(tech => tech.trim()),
+                category: formData.get('category'),
+                repoLink: formData.get('repoLink'),
+                demoLink: formData.get('demoLink')
+            };
+
+            projects.push(newProject);
+            localStorage.setItem('projects', JSON.stringify(projects));
+            renderProjects();
+            form.reset();
+            showMessage('Project added successfully!', 'success');
+        }
+
+        // Achievement functions
+        function renderAchievements() {
+            const grid = document.getElementById('achievementsGrid');
+            grid.innerHTML = achievements.map(achievement => `
+                <div class="project-card">
+                    <div class="project-title">${achievement.title}</div>
+                    <div class="project-description">${achievement.description}</div>
+                    <div class="project-category">Type: ${achievement.type}</div>
+                    <div class="project-tech">
+                        <span class="tech-tag">${new Date(achievement.date).toLocaleDateString()}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addAchievement(form) {
+            const formData = new FormData(form);
+            const newAchievement = {
+                id: achievements.length + 1,
+                title: formData.get('title'),
+                description: formData.get('description'),
+                date: formData.get('date'),
+                type: formData.get('type')
+            };
+
+            achievements.push(newAchievement);
+            localStorage.setItem('achievements', JSON.stringify(achievements));
+            renderAchievements();
+            form.reset();
+            showMessage('Achievement added successfully!', 'success');
+        }
+
+        // Utility functions
+        function showMessage(text, type) {
+            const message = document.createElement('div');
+            message.className = `message ${type}`;
+            message.textContent = text;
+            document.body.appendChild(message);
+
+            setTimeout(() => {
+                message.remove();
+            }, 3000);
+        }
+
+        // Save data to localStorage whenever changes are made
+        function saveData() {
+            localStorage.setItem('students', JSON.stringify(students));
+            localStorage.setItem('projects', JSON.stringify(projects));
+            localStorage.setItem('achievements', JSON.stringify(achievements));
+        }
+    </script>
+</body>
+</html>
